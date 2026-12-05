@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #071b2b;
+  --accent: #167d8d;
+  --accent-soft: #b9e4e8;
+  --bg: #eeeeee;
+  --surface: #ffffff;
+  --secondary: #415969;
+  --border: #d9e1e5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-feature-settings: 'cv11', 'ss01';
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(22, 125, 141, 0.22);
+    color: #071b2b;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
+  }
+
+  .section {
+    @apply relative py-14 sm:py-20 md:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-accent sm:text-xs sm:tracking-[0.18em];
+  }
+
+  .h2 {
+    @apply text-[1.75rem] font-bold leading-[1.14] text-ink sm:text-4xl md:text-[2.65rem];
+  }
+
+  .card {
+    @apply rounded-2xl border border-border bg-surface transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1 border-accent/50;
+  }
+
+  .text-accent-gradient {
+    background: linear-gradient(115deg, #167d8d 0%, #0f5f6d 55%, #167d8d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-accent-gradient-dark {
+    background: linear-gradient(115deg, #b9e4e8 0%, #ffffff 55%, #b9e4e8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-accent-soft/20 active:translate-y-0;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-ink placeholder:text-secondary/60 transition-colors sm:text-sm;
+  }
+
+  .field:hover {
+    @apply border-accent/40;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: #dc2626;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes hero-orb {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(-47%, 14px, 0) scale(1.06);
+    opacity: 0.42;
+  }
+}
+
+/* Load-time entrance & subtle ambient hero motion (CSS only, runs without hydration) */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .hero-float {
+    animation: hero-float var(--dur, 6s) ease-in-out infinite;
+    animation-delay: var(--fd, 0s);
+  }
+
+  .hero-orb {
+    animation: hero-orb 12s ease-in-out infinite;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Progressive enhancement: only animate where scroll-driven animations are supported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* Native select with a custom chevron */
+select.field {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23415969' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
