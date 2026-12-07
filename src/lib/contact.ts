@@ -71,6 +71,23 @@ export async function submitInquiry(
   return 'unconfigured';
 }
 
+export function buildWhatsAppUrl(baseWhatsappHref: string, payload: InquiryPayload): string {
+  const lines = [
+    'Hello Innovex Digital Solutions,',
+    '',
+    `Name: ${payload.name.trim()}`,
+    `Email: ${payload.email.trim()}`,
+    ...(payload.company.trim() ? [`Company: ${payload.company.trim()}`] : []),
+    `Service: ${payload.service}`,
+    `Budget: ${payload.budget}`,
+    '',
+    'Message:',
+    payload.message.trim(),
+  ];
+  const sep = baseWhatsappHref.includes('?') ? '&' : '?';
+  return `${baseWhatsappHref}${sep}text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 export function buildMailtoUrl(recipientEmail: string, payload: InquiryPayload): string {
   const subject = encodeURIComponent(`${payload.service} inquiry from ${payload.name}`);
   const companyLine = payload.company.trim() ? `\nCompany: ${payload.company.trim()}` : '';

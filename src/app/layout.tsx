@@ -69,7 +69,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         logo: `${site.url}/favicon.svg`,
         email: site.email,
         telephone: '+8801894211115',
-        sameAs: [site.linkedin],
         founder: { '@id': `${site.url}/#person` },
       },
       {
@@ -85,7 +84,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           addressLocality: 'Dhaka',
           addressCountry: 'BD',
         },
-        sameAs: [site.linkedin],
       },
       {
         '@type': 'WebSite',

@@ -1,9 +1,9 @@
 'use client';
 
-import { AlertCircle, CheckCircle2, Info, Linkedin, Loader2, Mail, MessageCircle, Phone } from 'lucide-react';
+import { CheckCircle2, Mail, MessageCircle, Phone } from 'lucide-react';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { contactConfig, site } from '@/data/site';
-import { buildMailtoUrl, submitInquiry, validateInquiry, type InquiryErrors, type InquiryPayload, type SubmitStatus } from '@/lib/contact';
+import { buildWhatsAppUrl, submitInquiry, validateInquiry, type InquiryErrors, type InquiryPayload } from '@/lib/contact';
 import Reveal from './ui/Reveal';
 import SectionHeading from './ui/SectionHeading';
 
@@ -47,7 +47,7 @@ function Field({
 export default function ContactSection({ defaultService = '' }: { defaultService?: string }) {
   const [values, setValues] = useState<InquiryPayload>({ ...initialValues, service: defaultService });
   const [errors, setErrors] = useState<InquiryErrors>({});
-  const [status, setStatus] = useState<'idle' | 'submitting' | SubmitStatus>('idle');
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -57,7 +57,7 @@ export default function ContactSection({ defaultService = '' }: { defaultService
     }
   };
 
-  const onSubmit = async (e: FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const found = validateInquiry(values);
     setErrors(found);
@@ -67,14 +67,17 @@ export default function ContactSection({ defaultService = '' }: { defaultService
       return;
     }
 
-    setStatus('submitting');
-    const result = await submitInquiry(values, contactConfig);
-    setStatus(result);
+    const url = buildWhatsAppUrl(site.whatsappHref, values);
+    setWhatsappUrl(url);
 
-    if (result === 'sent') {
-      setValues(initialValues);
-    } else if (result === 'unconfigured') {
-      window.location.href = buildMailtoUrl(site.email, values);
+    // Optionally persist to Supabase / webhook if configured in env without blocking the WhatsApp redirect
+    if ((contactConfig.supabaseUrl && contactConfig.supabaseKey) || contactConfig.endpoint) {
+      void submitInquiry(values, contactConfig);
+    }
+
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.href = url;
     }
   };
 
@@ -99,7 +102,7 @@ export default function ContactSection({ defaultService = '' }: { defaultService
             id="contact-heading"
           />
 
-          <Reveal delay={0.08} className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-10 sm:grid-cols-1 sm:gap-3.5">
+          <Reveal delay={0.08} className="mt-6 grid grid-cols-3 gap-2 sm:mt-10 sm:grid-cols-1 sm:gap-3.5">
             <a
               href={site.phoneHref}
               className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-canvas px-2 py-3 text-center transition-colors hover:border-accent/40 sm:flex-row sm:justify-start sm:gap-4 sm:p-4 sm:text-left"
@@ -138,21 +141,6 @@ export default function ContactSection({ defaultService = '' }: { defaultService
               <div className="min-w-0">
                 <p className="truncate text-xs font-semibold text-ink sm:text-sm">WhatsApp</p>
                 <p className="hidden text-xs text-secondary sm:block">Direct project discussion</p>
-              </div>
-            </a>
-
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-canvas px-2 py-3 text-center transition-colors hover:border-accent/40 sm:flex-row sm:justify-start sm:gap-4 sm:p-4 sm:text-left"
-            >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border bg-surface text-accent sm:h-10 sm:w-10">
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-semibold text-ink sm:text-sm">LinkedIn</p>
-                <p className="hidden truncate text-xs text-secondary sm:block">linkedin.com/in/dawodanalyst</p>
               </div>
             </a>
           </Reveal>
@@ -208,46 +196,25 @@ export default function ContactSection({ defaultService = '' }: { defaultService
 
             <button
               type="submit"
-              disabled={status === 'submitting'}
-              className="btn-primary w-full justify-center disabled:opacity-60 sm:w-auto"
+              className="btn-primary w-full justify-center sm:w-auto"
             >
-              {status === 'submitting' ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Sending Inquiry…
-                </>
-              ) : (
-                'Send Inquiry'
-              )}
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Send Inquiry
             </button>
 
             <div aria-live="polite" className="min-h-[1.25rem] text-sm">
-              {status === 'sent' && (
-                <p className="flex items-start gap-2 text-emerald-700">
+              {whatsappUrl && (
+                <p className="flex items-start gap-2 text-accent">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  Thank you! Your inquiry has been received. Our team will get back to you soon.
-                </p>
-              )}
-              {status === 'failed' && (
-                <p className="flex items-start gap-2 text-red-600">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>
-                    Unable to submit right now. Please email{' '}
-                    <a href={`mailto:${site.email}`} className="font-semibold underline">
-                      {site.email}
-                    </a>{' '}
-                    directly.
-                  </span>
-                </p>
-              )}
-              {status === 'unconfigured' && (
-                <p className="flex items-start gap-2 text-secondary">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                  <span>
-                    No form backend is connected yet, so your default email app has been opened with your inquiry
-                    details. You can also write directly to{' '}
-                    <a href={`mailto:${site.email}`} className="font-semibold text-ink underline">
-                      {site.email}
+                    Redirecting to WhatsApp with your inquiry details. If it didn&apos;t open automatically,{' '}
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-ink underline"
+                    >
+                      click here to open WhatsApp
                     </a>
                     .
                   </span>

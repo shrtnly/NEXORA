@@ -13,13 +13,11 @@ export const site = {
   founderRole: 'Founder & Lead Digital Strategist',
   location: 'Dhaka, Bangladesh',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://dawod.online').replace(/\/$/, ''),
-  // TODO: Replace with your agency business email
-  email: 'hello@innovexdigital.com',
+  email: 'hello@innovexdigital.online',
   phone: '01894211115',
   phoneHref: 'tel:+8801894211115',
   whatsappHref: 'https://wa.me/8801894211115',
   whatsappLabel: 'WhatsApp Consultation',
-  linkedin: 'https://linkedin.com/in/dawodanalyst/',
   aboutVisual: {
     src: '/images/innovex-about.jpg',
     alt: 'Innovex Digital Solutions — layered website architecture and digital growth visual',
