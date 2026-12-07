@@ -29,10 +29,10 @@ export const heroCopy = {
 };
 
 export const aboutCopy = {
-  eyebrow: 'About Nexora',
+  eyebrow: 'About Innovex',
   heading: 'Building Digital Experiences',
   paragraphs: [
-    'Nexora Digital Solutions is a focused digital agency founded by Mohammad Dawod Hossen, backed by a Computer Science & Engineering background and deep experience across business operations and technology.',
+    'Innovex Digital Solutions is a focused digital agency founded by Mohammad Dawod Hossen, backed by a Computer Science & Engineering background and deep experience across business operations and technology.',
     'We help businesses build, improve, and grow their digital presence through Web Development, SEO, and Digital Marketing.',
     'By combining modern engineering with real-world business understanding, we create digital solutions that are not only visually refined, but also fast, discoverable, user-focused, and built around real business objectives.',
     'Let’s turn your digital presence into a lasting growth engine.',
@@ -71,7 +71,7 @@ export const valuePropCopy = {
       solves: 'Creates predictable lead flow & momentum',
     },
   ],
-  pipelineTitle: 'How the Nexora System Compounds Into Business Growth',
+  pipelineTitle: 'How the Innovex System Compounds Into Business Growth',
   flow: [
     { step: '01', label: 'WEBSITE', detail: 'Credible foundation' },
     { step: '02', label: 'SEO', detail: 'Google visibility' },
@@ -184,7 +184,7 @@ export const credibilityCopy = {
   headlineMetric: 'Built for Growth',
   headlineSub: 'Web Development • SEO • Digital Marketing',
   headlineSummary:
-    'Nexora Digital Solutions unites modern web engineering, technical and local SEO, and conversion-focused digital marketing under one roof—helping businesses launch faster, rank higher on Google, and turn online attention into real client enquiries.',
+    'Innovex Digital Solutions unites modern web engineering, technical and local SEO, and conversion-focused digital marketing under one roof—helping businesses launch faster, rank higher on Google, and turn online attention into real client enquiries.',
   badges: [
     'Performance-First Web Engineering',
     'Technical & Local SEO Architecture',
@@ -195,7 +195,7 @@ export const credibilityCopy = {
 
 export const faqs = [
   {
-    question: 'What types of websites does Nexora Digital Solutions build?',
+    question: 'What types of websites does Innovex Digital Solutions build?',
     answer:
       'We build business websites, corporate websites, landing pages, personal websites, SaaS platforms and custom web applications.',
   },
@@ -224,7 +224,7 @@ export const faqs = [
 
 export const finalCtaCopy = {
   heading: 'Ready to Build Something Better?',
-  description: "Let's discuss your business, your goals and how Nexora Digital Solutions can help you grow online.",
+  description: "Let's discuss your business, your goals and how Innovex Digital Solutions can help you grow online.",
   primaryButton: 'Start a Project',
   secondaryButton: 'Book a Consultation',
 };

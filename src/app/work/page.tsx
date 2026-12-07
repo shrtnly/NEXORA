@@ -5,7 +5,7 @@ import WorkSection from '@/components/WorkSection';
 export const metadata: Metadata = {
   title: 'Selected Work',
   description:
-    'Explore websites, SaaS platforms and business digital experiences engineered by Nexora Digital Solutions.',
+    'Explore websites, SaaS platforms and business digital experiences engineered by Innovex Digital Solutions.',
   alternates: { canonical: '/work' },
 };
 

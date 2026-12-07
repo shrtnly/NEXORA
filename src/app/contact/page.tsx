@@ -5,7 +5,7 @@ import FaqSection from '@/components/FaqSection';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Start a web development, SEO or digital marketing project with Nexora Digital Solutions.',
+    'Start a web development, SEO or digital marketing project with Innovex Digital Solutions.',
   alternates: { canonical: '/contact' },
 };
 

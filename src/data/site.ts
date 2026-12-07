@@ -4,8 +4,8 @@ export interface NavLink {
 }
 
 export const site = {
-  name: 'Nexora Digital Solutions',
-  brand: 'NEXORA',
+  name: 'Innovex Digital Solutions',
+  brand: 'INNOVEX',
   brandSub: 'DIGITAL SOLUTIONS',
   role: 'Web Development, SEO & Digital Marketing Agency',
   positioning: 'Web Development • SEO • Digital Marketing',
@@ -14,20 +14,20 @@ export const site = {
   location: 'Dhaka, Bangladesh',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://dawod.online').replace(/\/$/, ''),
   // TODO: Replace with your agency business email & WhatsApp number
-  email: 'hello@nexoradigital.com',
+  email: 'hello@innovexdigital.com',
   whatsappHref: 'https://wa.me/8801000000000',
   whatsappLabel: 'WhatsApp Consultation',
   linkedin: 'https://linkedin.com/in/dawodanalyst/',
   aboutVisual: {
-    src: '/images/nexora-about.jpg',
-    alt: 'Nexora Digital Solutions — layered website architecture and digital growth visual',
+    src: '/images/innovex-about.jpg',
+    alt: 'Innovex Digital Solutions — layered website architecture and digital growth visual',
     width: 1024,
     height: 1024,
   },
   photo: {
     src: '/images/mohammad-dawod-hossen.webp',
     thumb: '/images/mohammad-dawod-hossen-sm.webp',
-    alt: 'Mohammad Dawod Hossen — Founder of Nexora Digital Solutions',
+    alt: 'Mohammad Dawod Hossen — Founder of Innovex Digital Solutions',
     width: 500,
     height: 500,
   },

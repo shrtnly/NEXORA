@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description:
-    'Nexora Digital Solutions provides web development, SEO and digital marketing services helping businesses build a stronger online presence and grow digitally.',
+    'Innovex Digital Solutions provides web development, SEO and digital marketing services helping businesses build a stronger online presence and grow digitally.',
   authors: [{ name: site.name, url: site.url }],
   alternates: {
     canonical: '/',
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     url: site.url,
     title: `${site.name} | ${site.role}`,
     description:
-      'Web development, SEO and digital marketing services by Nexora Digital Solutions helping businesses build a stronger online presence and grow digitally.',
+      'Web development, SEO and digital marketing services by Innovex Digital Solutions helping businesses build a stronger online presence and grow digitally.',
     images: [
       {
-        url: '/images/nexora-logo-original.png',
+        url: '/images/innovex-logo.png',
         width: 500,
         height: 500,
         alt: `${site.name} Logo`,
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `${site.name} | ${site.role}`,
     description:
-      'Web development, SEO and digital marketing services by Nexora Digital Solutions.',
-    images: ['/images/nexora-logo-original.png'],
+      'Web development, SEO and digital marketing services by Innovex Digital Solutions.',
+    images: ['/images/innovex-logo.png'],
   },
 };
 

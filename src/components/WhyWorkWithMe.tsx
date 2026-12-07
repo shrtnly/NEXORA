@@ -10,8 +10,8 @@ export default function WhyWorkWithMe() {
     <section className="section border-t border-border bg-surface" aria-labelledby="why-heading">
       <div className="container-x">
         <SectionHeading
-          label="Why Nexora"
-          title="Why Partner With Nexora?"
+          label="Why Innovex"
+          title="Why Partner With Innovex?"
           description="Agency focus, business-first execution and one dedicated partner connecting engineering with growth."
           id="why-heading"
         />

@@ -95,7 +95,7 @@ export default function ContactSection({ defaultService = '' }: { defaultService
           <SectionHeading
             label="Contact"
             title="Let's Talk"
-            description="Tell us about your business, what you want to improve and how Nexora Digital Solutions can help you grow."
+            description="Tell us about your business, what you want to improve and how Innovex Digital Solutions can help you grow."
             id="contact-heading"
           />
 

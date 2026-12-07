@@ -8,7 +8,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Vector recreation of the Nexora Digital Solutions circular growth-chart emblem
+ * Vector recreation of the Innovex Digital Solutions circular growth-chart emblem
  * paired with the agency wordmark.
  */
 export function BrandMark({
@@ -71,7 +71,7 @@ export default function BrandLogo({ tone = 'dark', compact = false, className }:
             isDark ? 'text-white' : 'text-ink',
           )}
         >
-          NEXORA
+          INNOVEX
         </span>
         <span
           className={cn(

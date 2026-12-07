@@ -8,7 +8,7 @@ import WhyWorkWithMe from '@/components/WhyWorkWithMe';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Learn about Nexora Digital Solutions — a digital agency combining web development, SEO, digital marketing, and business operations expertise.',
+    'Learn about Innovex Digital Solutions — a digital agency combining web development, SEO, digital marketing, and business operations expertise.',
   alternates: { canonical: '/about' },
 };
 

@@ -34,9 +34,9 @@ export const servicesList: ServiceItem[] = [
       'API & Database Integration',
       'Performance Optimization',
     ],
-    seoTitle: 'Web Development Services | Nexora Digital Solutions',
+    seoTitle: 'Web Development Services | Innovex Digital Solutions',
     seoDescription:
-      'Modern, fast, conversion-focused business websites, SaaS platforms and custom web applications built by Nexora Digital Solutions.',
+      'Modern, fast, conversion-focused business websites, SaaS platforms and custom web applications built by Innovex Digital Solutions.',
     headline: 'Websites & web applications engineered to convert visitors into clients.',
     overview:
       'Your website should do more than look polished—it should communicate value clearly, load fast on every phone, and guide visitors toward taking action. We design and engineer modern websites and custom web applications tailored around real business workflows.',
@@ -82,9 +82,9 @@ export const servicesList: ServiceItem[] = [
       'Google Search Console',
       'Performance Optimization',
     ],
-    seoTitle: 'SEO Services — Technical, Local & On-Page SEO | Nexora Digital Solutions',
+    seoTitle: 'SEO Services — Technical, Local & On-Page SEO | Innovex Digital Solutions',
     seoDescription:
-      'Technical SEO, local SEO, keyword research and site optimization by Nexora Digital Solutions to help your business rank higher and attract organic traffic.',
+      'Technical SEO, local SEO, keyword research and site optimization by Innovex Digital Solutions to help your business rank higher and attract organic traffic.',
     headline: 'Be found by customers who are already searching for what you offer.',
     overview:
       'A well-designed website stays invisible without search strategy. We fix technical bottlenecks, structure pages around real customer search intent, and strengthen local and organic visibility so your business earns consistent traffic over time.',
@@ -130,9 +130,9 @@ export const servicesList: ServiceItem[] = [
       'Conversion Optimization',
       'Marketing Automation',
     ],
-    seoTitle: 'Digital Marketing & Growth Strategy | Nexora Digital Solutions',
+    seoTitle: 'Digital Marketing & Growth Strategy | Innovex Digital Solutions',
     seoDescription:
-      'Conversion-focused digital marketing, Google Business Profile optimization, content strategy and lead generation systems by Nexora Digital Solutions.',
+      'Conversion-focused digital marketing, Google Business Profile optimization, content strategy and lead generation systems by Innovex Digital Solutions.',
     headline: 'Turn online attention into qualified enquiries, leads and customers.',
     overview:
       'Traffic only matters when it turns into real conversations and revenue. We align your website, Google presence, content and campaigns into a practical digital growth system designed around measurable enquiries.',

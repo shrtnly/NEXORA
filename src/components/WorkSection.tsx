@@ -13,7 +13,7 @@ export default function WorkSection({ showViewAll = false }: { showViewAll?: boo
           <SectionHeading
             label="Portfolio"
             title="Selected Work"
-            description="A selection of websites, digital products and platforms built by Nexora Digital Solutions."
+            description="A selection of websites, digital products and platforms built by Innovex Digital Solutions."
             id="work-heading"
           />
           {showViewAll && (
