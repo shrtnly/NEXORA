@@ -1,4 +1,4 @@
-import { Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { Linkedin, Mail, MessageCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
 import { site } from '@/data/site';
@@ -42,6 +42,15 @@ export default function Footer() {
                 Connect
               </p>
               <ul className="space-y-3">
+                <li>
+                  <a
+                    href={site.phoneHref}
+                    className="flex min-w-0 items-center gap-2 text-sm text-white/75 transition-colors hover:text-accent-soft"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-accent-soft" aria-hidden="true" />
+                    <span className="truncate">{site.phone}</span>
+                  </a>
+                </li>
                 <li>
                   <a
                     href={site.linkedin}

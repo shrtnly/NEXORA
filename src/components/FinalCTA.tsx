@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
+import { ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
 import { finalCtaCopy } from '@/data/content';
 import { site } from '@/data/site';
@@ -47,6 +47,13 @@ export default function FinalCTA() {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-accent-soft/85">
+                <a
+                  href={site.phoneHref}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                >
+                  <Phone className="h-4 w-4 text-accent-soft" aria-hidden="true" />
+                  {site.phone}
+                </a>
                 <a
                   href={`mailto:${site.email}`}
                   className="inline-flex items-center gap-2 transition-colors hover:text-white"

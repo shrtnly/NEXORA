@@ -68,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         url: site.url,
         logo: `${site.url}/favicon.svg`,
         email: site.email,
+        telephone: '+8801894211115',
         sameAs: [site.linkedin],
         founder: { '@id': `${site.url}/#person` },
       },

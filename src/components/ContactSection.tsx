@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertCircle, CheckCircle2, Info, Linkedin, Loader2, Mail, MessageCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, Linkedin, Loader2, Mail, MessageCircle, Phone } from 'lucide-react';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { contactConfig, site } from '@/data/site';
 import { buildMailtoUrl, submitInquiry, validateInquiry, type InquiryErrors, type InquiryPayload, type SubmitStatus } from '@/lib/contact';
@@ -99,7 +99,20 @@ export default function ContactSection({ defaultService = '' }: { defaultService
             id="contact-heading"
           />
 
-          <Reveal delay={0.08} className="mt-6 grid grid-cols-3 gap-2 sm:mt-10 sm:grid-cols-1 sm:gap-3.5">
+          <Reveal delay={0.08} className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-10 sm:grid-cols-1 sm:gap-3.5">
+            <a
+              href={site.phoneHref}
+              className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-canvas px-2 py-3 text-center transition-colors hover:border-accent/40 sm:flex-row sm:justify-start sm:gap-4 sm:p-4 sm:text-left"
+            >
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border bg-surface text-accent sm:h-10 sm:w-10">
+                <Phone className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold text-ink sm:text-sm">Call Us</p>
+                <p className="truncate text-[11px] text-secondary sm:text-xs">{site.phone}</p>
+              </div>
+            </a>
+
             <a
               href={`mailto:${site.email}`}
               className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-canvas px-2 py-3 text-center transition-colors hover:border-accent/40 sm:flex-row sm:justify-start sm:gap-4 sm:p-4 sm:text-left"
